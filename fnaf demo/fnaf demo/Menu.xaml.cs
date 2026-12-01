@@ -25,7 +25,20 @@ namespace fnaf_demo
             InitializeComponent();
             AggiornaTesti();
         }
+        private void Tutorial_Click(object sender, RoutedEventArgs e)
+        {
+            Tutorial tutorial = new Tutorial();
+            tutorial.ShowDialog();
+        }
+        private void Window_KeyDown(object sender, KeyEventArgs e)
+        {
+            
+            if (e.Key == Key.L)
+            {
+                gridcheat.Visibility = Visibility.Visible;
+            }
 
+        }
         private void AggiornaTesti()
         {
             ProcioneValore_text.Text = aggProcione.ToString();
@@ -36,7 +49,7 @@ namespace fnaf_demo
         private void LivelloFacile_Click(object sender, RoutedEventArgs e)
         {
             aggProcione = 15;
-            aggRana = 0;
+            aggRana = 10;
             aggFenicottero = 0;
             AggiornaTesti();
         }

@@ -129,7 +129,15 @@ namespace fnaf_demo
 
             Batteria_text.Text = iBa.ToString() + "%";
             Orario.Text = iOR.ToString() + ":00";
-
+            if (Or >= 6f)
+            {
+                gameEngine.T.Stop();
+                MessageBox.Show("Ce l'hai fatta! È arrivata l'alba, la notte è superata!");
+                Menu menu = new Menu();
+                menu.Show();
+                this.Close();
+                return;
+            }
             if (CameraMenuGrid.Visibility == Visibility.Visible)
             {
                 AggiornaVistaCamera();

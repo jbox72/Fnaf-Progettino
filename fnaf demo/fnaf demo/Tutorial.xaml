@@ -1,0 +1,75 @@
+﻿<Window x:Class="fnaf_demo.Tutorial"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Tutorial" Height="1000" Width="1600"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Background="Black">
+
+    <Viewbox Stretch="Uniform">
+        <Grid Width="1600" Height="1000" Background="Black">
+            <Rectangle HorizontalAlignment="Left" Height="356" Margin="114,574,0,0" Stroke="#FF3C3C3C" VerticalAlignment="Top" Width="1330" Fill="#FF290000"/>
+            <Rectangle HorizontalAlignment="Left" Height="351" Margin="114,198,0,0" Stroke="#FF3C3C3C" VerticalAlignment="Top" Width="1330" Fill="#FF043C19"/>
+            <Image Source="/immagini/sgabuzzino_fenicottero_attivo.jpg" x:Name="LuceSX_img" Stretch="Fill" Margin="903,601,194,120" Visibility="Visible"/>
+
+
+            <TextBlock Text="TUTORIAL"
+                       Foreground="White"
+                       FontSize="54"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       Margin="0,60,0,0"/>
+
+
+            <Button x:Name="SpiegaBtn"
+                    Content="Come funzionano batteria e animatronici"
+                    Width="417"
+                    FontSize="22"
+                    HorizontalAlignment="Left"
+                    Margin="133,320,0,567"
+                    Click="Spiega_Click" RenderTransformOrigin="0.5,0.5">
+                <Button.RenderTransform>
+                    <TransformGroup>
+                        <ScaleTransform/>
+                        <SkewTransform AngleX="0"/>
+                        <RotateTransform Angle="0"/>
+                        <TranslateTransform X="0" Y="0"/>
+                    </TransformGroup>
+                </Button.RenderTransform>
+            </Button>
+
+            <TextBlock x:Name="SpiegaTesto"
+                       Foreground="White"
+                       FontSize="22"
+                       TextWrapping="Wrap"
+                       TextAlignment="Left"
+                       HorizontalAlignment="Left"
+                       Width="873"
+                       Margin="555,229,0,426"
+                       Visibility="Visible"/>
+
+            <TextBlock Text="ATTENZIONE:il fenicottero ha un amico e lo vuole attiavre contro di te! non premere il tasto rosso. Premilo solo quando, nella stanza 5 (Retropalco), il Fenicottero bianco si illumina di rosso."
+                       Foreground="Red"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       TextWrapping="Wrap"
+                       TextAlignment="Center"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Top"
+                       Width="612"
+                       Margin="188,679,0,0" Height="201"/>
+
+            <Button Content="Torna al Menu"
+                    Width="260" Height="60"
+                    FontSize="22"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    Margin="0,930,0,0"
+                    Click="TornaAlMenu_Click"/>
+
+
+
+
+        </Grid>
+    </Viewbox>
+</Window>

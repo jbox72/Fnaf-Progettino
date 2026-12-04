@@ -166,6 +166,18 @@
                     <SolidColorBrush Color="#FFDDDDDD" Opacity="0"/>
                 </Button.Background>
             </Button>
+            <ProgressBar x:Name="consumo"
+             Minimum="0"
+             Maximum="4"
+             Value="0"
+             HorizontalAlignment="Left"
+             Height="35"
+             Margin="765,473,0,0"
+             VerticalAlignment="Top"
+             Width="122"
+             Background="#FF0B1413"
+             BorderBrush="#FF777777"
+             Foreground="LimeGreen"/>
 
         </Grid>
     </Viewbox>

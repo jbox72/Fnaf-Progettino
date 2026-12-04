@@ -32,6 +32,7 @@ namespace fnaf_demo
             this.consumoBatteria = consumoBatteria;
             this.shock = shock;
         }
+
         public float getOrario()
         {
             return orario;

@@ -263,7 +263,7 @@ namespace fnaf_demo
 
                 fenicottero_anim.Avanza();
             }
-            if (Ogni(9))
+            if (Ogni(10))
             {
                 if (rana_anim.stanzaAttuale == 10 && ufficio.portaDX == true)
                 {
@@ -279,7 +279,7 @@ namespace fnaf_demo
                     }
                 }
             }
-            if (Ogni(4))
+            if (Ogni(7))
             {
                 if (procione_anim.stanzaAttuale == 9 && ufficio.portaSX == true)
                 {

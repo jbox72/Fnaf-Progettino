@@ -32,6 +32,52 @@ namespace fnaf_demo
             gameEngine.imgjumpscare = imgjumpscare;
             gameEngine.AnimatronicsMoved += GameEngine_AnimatronicsMoved;
             gameEngine.FineGioco += GameEngine_FineGioco;
+
+        }
+
+
+        private void AggiornaConsumo()
+        {
+            int attivi = 0;
+
+            if (gameEngine.ufficio.portaDX == true)
+            {
+                attivi++;
+            }
+            if (gameEngine.ufficio.portaSX == true)
+            {
+                attivi++;
+            }
+            if (gameEngine.ufficio.luceDX == true)
+            {
+                attivi++;
+            }
+            if (gameEngine.ufficio.luceSX == true)
+            {
+                attivi++;
+            }
+
+            consumo.Value = attivi;
+            if (attivi == 0)
+            {
+                consumo.Foreground = new SolidColorBrush(Colors.Green);
+            }
+            else if (attivi == 1)
+            {
+                consumo.Foreground = new SolidColorBrush(Colors.YellowGreen);
+            }
+            else if (attivi == 2)
+            {
+                consumo.Foreground = new SolidColorBrush(Colors.Gold);
+            }
+            else if (attivi == 3)
+            {
+                consumo.Foreground = new SolidColorBrush(Colors.OrangeRed);
+            }
+            else
+            {
+                consumo.Foreground = new SolidColorBrush(Colors.Red);
+            }
         }
         private DispatcherTimer flashTimer;
 
@@ -159,10 +205,17 @@ namespace fnaf_demo
         {
             if (CameraMenuGrid.Visibility == Visibility.Visible)
             {
+
                 CameraMenuGrid.Visibility = Visibility.Collapsed;
             }
             else
             {
+                flashTimer = new DispatcherTimer();
+                flashTimer.Interval = TimeSpan.FromMilliseconds(10);
+                int contatore = 0;
+                
+                {
+                }
                 CameraMenuGrid.Visibility = Visibility.Visible;
                 AggiornaVistaCamera();
             }
@@ -234,6 +287,8 @@ namespace fnaf_demo
                 gameEngine.ufficio.apriPortaDX();
                 portaDX_img.Visibility = Visibility.Collapsed;
             }
+
+            AggiornaConsumo();
         }
 
         private void PortaSX_clck(object sender, RoutedEventArgs e)
@@ -248,6 +303,8 @@ namespace fnaf_demo
                 portaSX_img.Visibility = Visibility.Collapsed;
                 gameEngine.ufficio.apriPortaSX();
             }
+
+            AggiornaConsumo();
         }
 
         private void LuceDX_Clck(object sender, RoutedEventArgs e)
@@ -262,6 +319,7 @@ namespace fnaf_demo
             }
 
             AggiornaLuceDX();
+            AggiornaConsumo();
         }
 
         private void LuceSX_Clck(object sender, RoutedEventArgs e)
@@ -276,6 +334,7 @@ namespace fnaf_demo
             }
 
             AggiornaLuceSX();
+            AggiornaConsumo();
         }
     }
 }

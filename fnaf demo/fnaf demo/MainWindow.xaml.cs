@@ -42,11 +42,11 @@ namespace fnaf_demo
 
             if (gameEngine.ufficio.portaDX == true)
             {
-                attivi++;
+                attivi = attivi +2 ;
             }
             if (gameEngine.ufficio.portaSX == true)
             {
-                attivi++;
+                attivi = attivi + 2;
             }
             if (gameEngine.ufficio.luceDX == true)
             {
@@ -58,19 +58,19 @@ namespace fnaf_demo
             }
 
             consumo.Value = attivi;
-            if (attivi == 0)
+            if (attivi == 1)
             {
                 consumo.Foreground = new SolidColorBrush(Colors.Green);
             }
-            else if (attivi == 1)
+            else if (attivi <= 2)
             {
                 consumo.Foreground = new SolidColorBrush(Colors.YellowGreen);
             }
-            else if (attivi == 2)
+            else if (attivi <= 3)
             {
                 consumo.Foreground = new SolidColorBrush(Colors.Gold);
             }
-            else if (attivi == 3)
+            else if (attivi <= 5)
             {
                 consumo.Foreground = new SolidColorBrush(Colors.OrangeRed);
             }

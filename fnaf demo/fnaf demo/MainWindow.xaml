@@ -168,7 +168,7 @@
             </Button>
             <ProgressBar x:Name="consumo"
              Minimum="0"
-             Maximum="4"
+             Maximum="6"
              Value="0"
              HorizontalAlignment="Left"
              Height="35"

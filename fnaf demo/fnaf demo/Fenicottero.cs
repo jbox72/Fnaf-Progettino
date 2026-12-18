@@ -17,37 +17,40 @@ namespace fnaf_demo
         //5 sgabuzzino
         //12 ATTIVA
         private static readonly Random rnd = new Random();
-            private readonly int[] percorso = { 2, 2, 2, 5, 5, 5, 12 ,13,14};
-            private int indicePercorso;
-            public int stanzaAttuale;
-            public int aggressivita = 10;
+        private readonly int[] percorso = { 2, 2, 2, 5, 5, 5, 12, 13, 14 };
+        private int indicePercorso;
+        public int stanzaAttuale;
+        public int aggressivita = 10;
 
-            public Fenicottero()
+        public Fenicottero()
+        {
+            indicePercorso = 0;
+            stanzaAttuale = percorso[indicePercorso]; // 2 = palco
+        }
+
+        public void Avanza()
+        {
+            if (indicePercorso >= percorso.Length - 1)
+                return;
+
+            if (rnd.Next(100) < aggressivita) // 20% di possibilità se aggressivita = 20\
             {
-                indicePercorso = 0;
-                stanzaAttuale = percorso[indicePercorso]; // 2 = palco
+                indicePercorso++;
+                stanzaAttuale = percorso[indicePercorso];
             }
-
-            public void Avanza()
-            {
-                if (indicePercorso >= percorso.Length - 1)
-                    return;
-
-                if (rnd.Next(100) < aggressivita) // 20% di possibilità se aggressivita = 20\
-                {
-                    indicePercorso++;
-                    stanzaAttuale = percorso[indicePercorso];
-                }
-            }
-            public void TestShock(bool shock)
+        }
+        public void TestShock(bool shock)
         {
             if (stanzaAttuale == 12 && shock)
             {
-                stanzaAttuale = percorso[2];
-            }else if(stanzaAttuale != 12 && shock)
+                indicePercorso = 2;
+                stanzaAttuale = percorso[indicePercorso];
+            }
+            else if (stanzaAttuale != 12 && shock)
             {
-                stanzaAttuale = percorso[8];
+                indicePercorso = 8;
+                stanzaAttuale = percorso[indicePercorso];
             }
         }
-        }
     }
+}

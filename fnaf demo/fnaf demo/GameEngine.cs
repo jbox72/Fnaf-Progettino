@@ -295,6 +295,15 @@ namespace fnaf_demo
                     }
                 }
             }
+            if (Ogni(4))
+            {
+                ufficio.ScaricaCarillon();
+
+                if (ufficio.carillon <= 0)
+                {
+                    procione_anim.Avanza();
+                }
+            }
             if (Ogni(3))
             {
                 ufficio.ConsumaBatteria();

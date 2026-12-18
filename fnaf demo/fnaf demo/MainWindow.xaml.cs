@@ -20,6 +20,7 @@ namespace fnaf_demo
     {
         GameEngine gameEngine;
 
+        bool premutocar = false;
         public MainWindow() : this(20, 15, 10) { }
 
         public MainWindow(int aggProcione, int aggRana, int aggFenicottero)
@@ -168,6 +169,21 @@ namespace fnaf_demo
 
         private void Tick_gioco(object sender, EventArgs e)
         {
+
+            CarillonBar.Value = gameEngine.ufficio.carillon;
+
+            if (gameEngine.ufficio.carillon > 50)
+            {
+                CarillonBar.Foreground = Brushes.Cyan;
+            }
+            else if (gameEngine.ufficio.carillon > 20)
+            {
+                CarillonBar.Foreground = Brushes.Gold;
+            }
+            else
+            {
+                CarillonBar.Foreground = Brushes.Red;
+            }
             float Ba = gameEngine.ufficio.getBatteria();
             int iBa = (int)Ba;
             float Or = gameEngine.ufficio.getOrario();
@@ -197,30 +213,42 @@ namespace fnaf_demo
 
         private void AggiornaVistaCamera()
         {
-            string percorsoImmagine = gameEngine.camere.OttieniImmagine(gameEngine.procione_anim, gameEngine.rana_anim, gameEngine.fenicottero_anim);
+            string percorsoImmagine = gameEngine.camere.OttieniImmagine(
+                gameEngine.procione_anim,
+                gameEngine.rana_anim,
+                gameEngine.fenicottero_anim);
+
             imgCamera.Source = new BitmapImage(new Uri(percorsoImmagine, UriKind.Relative));
+
+            if (gameEngine.camere.cameraAttuale == 4)
+            {
+                CarillonBar.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                CarillonBar.Visibility = Visibility.Collapsed;
+            }
         }
 
         private void Camere_click(object sender, RoutedEventArgs e)
         {
             if (CameraMenuGrid.Visibility == Visibility.Visible)
             {
-
                 CameraMenuGrid.Visibility = Visibility.Collapsed;
+                CarillonBar.Visibility = Visibility.Collapsed;
             }
             else
             {
                 flashTimer = new DispatcherTimer();
                 flashTimer.Interval = TimeSpan.FromMilliseconds(10);
                 int contatore = 0;
-                
+
                 {
                 }
                 CameraMenuGrid.Visibility = Visibility.Visible;
                 AggiornaVistaCamera();
             }
         }
-
         private void Palco(object sender, RoutedEventArgs e)
         {
             gameEngine.camere.RichiestaCamera(2);
@@ -335,6 +363,47 @@ namespace fnaf_demo
 
             AggiornaLuceSX();
             AggiornaConsumo();
+        }
+
+
+
+        private DispatcherTimer ricaricaTimer;
+
+        private void Carillon_Click(object sender, MouseButtonEventArgs e)
+        {
+            premutocar = true;
+            CarillonBtn.CaptureMouse();
+
+            if (ricaricaTimer == null)
+            {
+                ricaricaTimer = new DispatcherTimer();
+                ricaricaTimer.Interval = TimeSpan.FromMilliseconds(80);
+                ricaricaTimer.Tick += (s, ev) =>
+                {
+                    if (!premutocar)
+                    {
+                        ricaricaTimer.Stop();
+                        return;
+                    }
+
+                    gameEngine.ufficio.RicaricaCarillon();
+                    CarillonBar.Value = gameEngine.ufficio.carillon;
+                };
+            }
+
+            ricaricaTimer.Start();
+            e.Handled = true;
+        }
+
+        private void Carillon_Click_esk(object sender, MouseEventArgs e)
+        {
+            premutocar = false;
+            if (CarillonBtn.IsMouseCaptured)
+            {
+                CarillonBtn.ReleaseMouseCapture();
+            }
+            ricaricaTimer?.Stop();
+            e.Handled = true;
         }
     }
 }

@@ -13,7 +13,10 @@ namespace fnaf_demo
         public bool portaSX = false;
         public bool portaDX = false;
         private float batteria;
-        private float consumoBatteria;
+        private float consumoBatteria; 
+        public float carillon = 100f;
+
+    
 
         private float orario = 0.0f;
 
@@ -32,7 +35,23 @@ namespace fnaf_demo
             this.consumoBatteria = consumoBatteria;
             this.shock = shock;
         }
+        public void ScaricaCarillon()
+        {
+            carillon = carillon - 1.5f;
+            if (carillon < 0)
+            {
+                carillon = 0;
+            }
+        }
 
+        public void RicaricaCarillon()
+        {
+            carillon = carillon + 1f;
+            if (carillon > 100)
+            {
+                carillon = 100;
+            }
+        }
         public float getOrario()
         {
             return orario;
